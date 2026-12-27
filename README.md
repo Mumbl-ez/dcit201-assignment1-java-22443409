@@ -45,7 +45,7 @@ Caught invalid phone number: Phone number must be 10 digits starting with 0.
 === Final Wallet States ===
 Riss Mensah (024****567): GHS 4400.00 | Transactions: 4
 Tobias Boateng (055****543): GHS 500.00 | Transactions: 1
-'''
+```
 
 ### Answer
 There is no `setBalance()` because external code could change the balance directly and skip checks like positive amounts, PIN verification, the daily limit, and transaction counting.
@@ -53,3 +53,33 @@ There is no `setBalance()` because external code could change the balance direct
 There is no `getPin()` because the PIN is a secret and should not be readable from outside the class.
 
 If `balance` were `public`, any code could change it to a negative or fake amount, or take money out without checking the PIN, daily limit, or recording the transaction.
+
+
+
+## Question 2: Inheritance
+
+### Output
+```text
+=== Testing Vehicle Hierarchy (Distance: 20.0 km) ===
+Reg: GR-1234-22 | Capacity: 15 | Type: Trotro | Route: Madina - Circle
+Fare: GHS 15.00
+
+Reg: GW-5678-23 | Capacity: 4 | Type: Taxi | AC: Yes
+Fare: GHS 55.00
+
+Reg: AS-9012-21 | Capacity: 45 | Type: IntercityBus | Company: STC
+Fare: GHS 74.00
+
+Reg: GT-3456-24 | Capacity: 35 | Type: IntercityBus | Company: VIP Jeoun | VIP | WiFi: Yes
+Fare: GHS 119.00
+
+Testing final method getRegistrationNumber(): GR-1234-22
+```
+### Answer
+Vehicle
+├── Trotro
+├── Taxi
+└── IntercityBus
+    └── VipBus
+error: getRegistrationNumber() in Taxi cannot override getRegistrationNumber() in Vehicle; overridden method is final
+This happens because getRegistrationNumber() is declared final in Vehicle. Marking a method final prevents any subclass from changing its implementation, which guarantees that a vehicle's registration number behavior stays consistent and cannot be tampered with across the hierarchy.
