@@ -111,3 +111,35 @@ Total Payroll: GHS 16000.00
 
 #### Why Each Employee Prints the Right Role
 `toString()` is only written once in `Employee.java`, and it calls `getRole()` and `calculatePay()`. Because of dynamic dispatch at run time, Java automatically calls the overridden `getRole()` and `calculatePay()` belonging to the actual subclass object, so each employee prints the right role and pay.
+
+## Question 4: Abstraction
+
+### Output
+```text
+=== Scheduling Notifications ===
+Email to student@ug.edu.gh scheduled for 2026-12-28 08:00 AM
+Push notification (Sakai Mobile) scheduled for 2026-12-28 08:00 AM
+
+=== Sending Notifications ===
+[EMAIL] To: student@ug.edu.gh | Subject: DCIT 201 Assignment 1
+Body: Your submission has been received.
+Scheduled for: 2026-12-28 08:00 AM
+
+[SMS] To: 0241234567 | Reminder: Lecture starts at 8:00 AM.
+
+[PUSH - Sakai Mobile] To: Michael | New announcement posted in DCIT 201.
+Scheduled for: 2026-12-28 08:00 AM
+```
+
+### Answer
+#### Instantiating `Notification` Directly
+If you try to write `new Notification("user", "hello")`, Java refuses to compile the code and produces this compile error:
+`error: Notification is abstract; cannot be instantiated`
+Because `Notification` is an `abstract` class, it is an incomplete blueprint (its `send()` method has no body). You can only instantiate concrete subclasses like `EmailNotification`, `SmsNotification`, or `PushNotification` that implement `send()`.
+### Why Notification is an Abstract Class and Schedulable is an Interface
+Notification is an abstract class because all notifications share common state (recipient and message) and shared constructor/method logic (getRecipient(), getMessage(), getSummary()) (EmailNotification is a Notification).
+Schedulable is an interface because scheduling is an optional capability ("can-do" relationship) that does not apply to every notification type. EmailNotification and PushNotification implement Schedulable, while SmsNotification does not.
+
+
+### AI Tool Usage 
+I used Gemini to help structure the assignment workflow, review formatting for README.md, debug compiler errors
