@@ -83,3 +83,31 @@ Vehicle
     └── VipBus
 error: getRegistrationNumber() in Taxi cannot override getRegistrationNumber() in Vehicle; overridden method is final
 This happens because getRegistrationNumber() is declared final in Vehicle. Marking a method final prevents any subclass from changing its implementation, which guarantees that a vehicle's registration number behavior stays consistent and cannot be tampered with across the hierarchy.
+
+## Question 3: Polymorphism
+
+### Output
+```text
+=== Company Payroll ===
+Ama Osei (EMP-001) - Full-Time Employee | Pay: GHS 4500.00
+Kwame Mensah (EMP-002) - Full-Time Employee | Pay: GHS 6000.00
+Kofi Boateng (EMP-003) - Part-Time Employee | Pay: GHS 2000.00
+Esi Darko (EMP-004) - Contractor | Pay: GHS 3500.00
+
+Total Payroll: GHS 16000.00
+```
+### Answer
+
+#### Compile-Time Polymorphism 
+- `FullTimeEmployee.java` the two overloaded constructors:
+  - `public FullTimeEmployee(String name, String employeeId, double monthlySalary)`
+  - `public FullTimeEmployee(String name, String employeeId, double monthlySalary, double bonus)`
+- In `PayrollTest.java`, `new FullTimeEmployee("Ama Osei", "EMP-001", 4500.0)` calls the 3-argument constructor, while `new FullTimeEmployee("Kwame Mensah", "EMP-002", 5200.0, 800.0)` calls the 4-argument constructor. The compiler decides which one to use based on the number of arguments passed.
+
+#### Run-Time Polymorphism 
+  - The overridden `calculatePay()` and `getRole()` methods in `FullTimeEmployee.java`, `PartTimeEmployee.java`, and `Contractor.java`.
+  - The loop inside `PayrollTest.calculateTotalPayroll(Employee[] staff)`, where `total += e.calculatePay();` is called on an `Employee` reference, and the loop inside `PayrollTest.main()`, where `System.out.println(e);` triggers `Employee.toString()`.
+- Even though every element in `staff` is declared as type `Employee`, Java checks the actual object type at run time (`FullTimeEmployee`, `PartTimeEmployee`, or `Contractor`) and runs that class's own `calculatePay()` and `getRole()`.
+
+#### Why Each Employee Prints the Right Role
+`toString()` is only written once in `Employee.java`, and it calls `getRole()` and `calculatePay()`. Because of dynamic dispatch at run time, Java automatically calls the overridden `getRole()` and `calculatePay()` belonging to the actual subclass object, so each employee prints the right role and pay.
